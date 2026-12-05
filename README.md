@@ -23,7 +23,7 @@ bridge from `requirements.txt` on first start; Playwright's Chromium is download
 **NHS Account** (sensor – on while the session is alive)
 - Session status, age, last lifetime, login stage, whether login details are saved
 - **Next Action** – one line for dashboards: *Log in*, *Enter NHS security code*,
-  *Collect from Tesco*, *Order prescriptions – run out Fri 13 Nov*, *GP appointment Tue 10:30*,
+  *Collect from Boots*, *Order prescriptions – run out Fri 13 Nov*, *GP appointment Tue 10:30*,
   *Waiting for GP*, *Nothing to do* – plus a **Needs Attention** flag
 - Messages: unread count, per sender, latest sender/time
 - Medicines: repeats, requestable now, next due, pharmacy tracking status
