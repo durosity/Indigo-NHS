@@ -1,0 +1,5 @@
+playwright>=1.40.0
+requests>=2.31.0
+cryptography>=41.0.0
+pyobjc-framework-EventKit>=10.0
+pyobjc-framework-Cocoa>=10.0

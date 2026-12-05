@@ -1,0 +1,524 @@
+<?xml version="1.0"?>
+<Devices>
+	<Device type="sensor" id="nhsAccount">
+		<Name>NHS Account</Name>
+		<ConfigUI>
+			<Field id="SupportsOnState" type="checkbox" defaultValue="true" hidden="true"/>
+			<Field id="SupportsSensorValue" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="SupportsStatusRequest" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="hLogin" type="label" fontColor="black">
+				<Label>NHS login</Label>
+			</Field>
+			<Field id="loginNote" type="label" fontSize="small" fontColor="darkgray">
+				<Label>One NHS Account device per person. Each has its own login, browser profile and data, so you can add one for everyone in the house.</Label>
+			</Field>
+			<Field id="loginEmail" type="textfield">
+				<Label>Email:</Label>
+			</Field>
+			<Field id="loginPassword" type="textfield" secure="true">
+				<Label>Password:</Label>
+			</Field>
+			<Field id="pwNote" type="label" fontSize="small" fontColor="darkgray">
+				<Label>Optional. Saved encrypted on this Mac (not in the Indigo database) and only used to log back in when the session ends. Leave blank to keep the current saved password. The Login Details Saved state shows whether one is stored.</Label>
+			</Field>
+			<Field id="forgetButton" type="button">
+				<Label></Label>
+				<Title>Forget Saved Login</Title>
+				<CallbackMethod>buttonForgetLogin</CallbackMethod>
+			</Field>
+			<Field id="sep1" type="separator"/>
+			<Field id="loginButton" type="button">
+				<Label>Log in now:</Label>
+				<Title>Open Login Window…</Title>
+				<CallbackMethod>buttonLogin</CallbackMethod>
+			</Field>
+			<Field id="howTo" type="label" fontSize="small" fontColor="darkgray">
+				<Label>A Chromium window opens on this Mac. Log in there (your saved email and password are filled in) and it closes by itself once the NHS App has loaded. New devices open it automatically when saved.</Label>
+			</Field>
+			<Field id="autoRelogin" type="checkbox" defaultValue="true">
+				<Label>Renew automatically:</Label>
+				<Description>When the session ends, log back in headlessly (saved profile, then saved login, then ask for a security code)</Description>
+			</Field>
+			<Field id="securityCode" type="textfield">
+				<Label>Security code:</Label>
+			</Field>
+			<Field id="codeButton" type="button">
+				<Label></Label>
+				<Title>Send Code</Title>
+				<CallbackMethod>buttonSendCode</CallbackMethod>
+			</Field>
+			<Field id="codeNote" type="label" fontSize="small" fontColor="darkgray">
+				<Label>When NHS login texts or emails a security code during a login, type it here and click Send Code. The Enter Security Code action does the same from a control page or Indigo Touch.</Label>
+			</Field>
+			<Field id="sep2" type="separator"/>
+			<Field id="hFreq" type="label" fontColor="black">
+				<Label>How often to check</Label>
+			</Field>
+			<Field id="checkMode" type="menu" defaultValue="whenNeeded">
+				<Label>Check:</Label>
+				<List>
+					<Option value="whenNeeded">When needed (medicines due, or when asked)</Option>
+					<Option value="continuous">Continuously (keep the session alive)</Option>
+				</List>
+			</Field>
+			<Field id="whenNeededNote" type="label" fontSize="small" fontColor="darkgray" visibleBindingId="checkMode" visibleBindingValue="whenNeeded">
+				<Label>Logs in only when you click Check Now (or use Refresh Now), and on the day a medicine needs ordering: the run-out date less the warning days on the medicine device, or the GP's next request date if sooner. While something is due it checks each morning until it's ordered, then every 2 days until it's issued. Every check is seen by your surgery's system, so this keeps that to a handful per prescription.</Label>
+			</Field>
+			<Field id="checkTime" type="textfield" defaultValue="09:00" visibleBindingId="checkMode" visibleBindingValue="whenNeeded">
+				<Label>Scheduled checks at:</Label>
+			</Field>
+			<Field id="checkNowButton" type="button">
+				<Label></Label>
+				<Title>Check Now</Title>
+				<CallbackMethod>buttonCheckNow</CallbackMethod>
+			</Field>
+			<Field id="areasNote" type="label" fontSize="small" fontColor="darkgray" visibleBindingId="checkMode" visibleBindingValue="whenNeeded">
+				<Label>Areas below that aren't Off are included in each check; their frequency is only used in Continuous mode.</Label>
+			</Field>
+			<Field id="keepaliveMinutes" type="menu" defaultValue="4" visibleBindingId="checkMode" visibleBindingValue="continuous">
+				<Label>Keep session alive every:</Label>
+				<List>
+					<Option value="2">2 minutes</Option>
+					<Option value="4">4 minutes</Option>
+					<Option value="8">8 minutes</Option>
+					<Option value="12">12 minutes</Option>
+				</List>
+			</Field>
+			<Field id="pollMessagesMinutes" type="menu" defaultValue="15">
+				<Label>Messages:</Label>
+				<List>
+					<Option value="0">Off</Option>
+					<Option value="5">5 minutes</Option>
+					<Option value="15">15 minutes</Option>
+					<Option value="30">30 minutes</Option>
+					<Option value="60">1 hour</Option>
+					<Option value="180">3 hours</Option>
+					<Option value="360">6 hours</Option>
+					<Option value="720">12 hours</Option>
+					<Option value="1440">Once a day</Option>
+					<Option value="10080">Once a week</Option>
+				</List>
+			</Field>
+			<Field id="pollCoursesMinutes" type="menu" defaultValue="60">
+				<Label>Medicines and prescription tracking:</Label>
+				<List>
+					<Option value="0">Off</Option>
+					<Option value="5">5 minutes</Option>
+					<Option value="15">15 minutes</Option>
+					<Option value="30">30 minutes</Option>
+					<Option value="60">1 hour</Option>
+					<Option value="180">3 hours</Option>
+					<Option value="360">6 hours</Option>
+					<Option value="720">12 hours</Option>
+					<Option value="1440">Once a day</Option>
+					<Option value="10080">Once a week</Option>
+				</List>
+			</Field>
+			<Field id="pollAppointmentsMinutes" type="menu" defaultValue="60">
+				<Label>GP and hospital appointments:</Label>
+				<List>
+					<Option value="0">Off</Option>
+					<Option value="5">5 minutes</Option>
+					<Option value="15">15 minutes</Option>
+					<Option value="30">30 minutes</Option>
+					<Option value="60">1 hour</Option>
+					<Option value="180">3 hours</Option>
+					<Option value="360">6 hours</Option>
+					<Option value="720">12 hours</Option>
+					<Option value="1440">Once a day</Option>
+					<Option value="10080">Once a week</Option>
+				</List>
+			</Field>
+			<Field id="pollRecordsMinutes" type="menu" defaultValue="360">
+				<Label>Test results and documents:</Label>
+				<List>
+					<Option value="0">Off</Option>
+					<Option value="5">5 minutes</Option>
+					<Option value="15">15 minutes</Option>
+					<Option value="30">30 minutes</Option>
+					<Option value="60">1 hour</Option>
+					<Option value="180">3 hours</Option>
+					<Option value="360">6 hours</Option>
+					<Option value="720">12 hours</Option>
+					<Option value="1440">Once a day</Option>
+					<Option value="10080">Once a week</Option>
+				</List>
+			</Field>
+			<Field id="pollPharmacyMinutes" type="menu" defaultValue="1440">
+				<Label>Pharmacy details and opening hours:</Label>
+				<List>
+					<Option value="0">Off</Option>
+					<Option value="5">5 minutes</Option>
+					<Option value="15">15 minutes</Option>
+					<Option value="30">30 minutes</Option>
+					<Option value="60">1 hour</Option>
+					<Option value="180">3 hours</Option>
+					<Option value="360">6 hours</Option>
+					<Option value="720">12 hours</Option>
+					<Option value="1440">Once a day</Option>
+					<Option value="10080">Once a week</Option>
+				</List>
+			</Field>
+			<Field id="pollNote" type="label" fontSize="small" fontColor="darkgray">
+				<Label>In Continuous mode, medicines, appointments and the GP record go through to the surgery's clinical system on every check. Changes take effect straight away, and the Set Check Frequency action can change them from automations.</Label>
+			</Field>
+			<Field id="sep3" type="separator"/>
+			<Field id="hCal" type="label" fontColor="black">
+				<Label>Calendar</Label>
+			</Field>
+			<Field id="calendarName" type="textfield">
+				<Label>Add appointments to calendar:</Label>
+			</Field>
+			<Field id="calNote" type="label" fontSize="small" fontColor="darkgray">
+				<Label>The exact name of a calendar in Calendar.app, or blank to turn this off. Changed and cancelled appointments are updated too.</Label>
+			</Field>
+			<Field id="sep4" type="separator"/>
+			<Field id="hRem" type="label" fontColor="black">
+				<Label>Reminders</Label>
+			</Field>
+			<Field id="reminderList" type="menu" defaultValue="_none">
+				<Label>Apple Reminders list:</Label>
+				<List class="self" method="reminderListMenu" dynamicReload="true"/>
+			</Field>
+			<Field id="remindLogin" type="checkbox" defaultValue="true">
+				<Label>Login reminders:</Label>
+				<Description>Add a reminder when this account needs a login or a security code</Description>
+			</Field>
+			<Field id="remindOrder" type="checkbox" defaultValue="true">
+				<Label>Ordering reminders:</Label>
+				<Description>Add a reminder when this account's medicines are running low</Description>
+			</Field>
+			<Field id="remNote" type="label" fontSize="small" fontColor="darkgray">
+				<Label>Uses the Calendars &amp; Reminders plugin (v4.2.11 or later). Reminders complete themselves when sorted.</Label>
+			</Field>
+		</ConfigUI>
+		<States>
+			<State id="sessionStatus">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Session Status</TriggerLabel>
+				<ControlPageLabel>Session Status</ControlPageLabel>
+			</State>
+			<State id="loginStage">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Login Stage</TriggerLabel>
+				<ControlPageLabel>Login Stage</ControlPageLabel>
+			</State>
+			<State id="savedLogin">
+				<ValueType boolType="TrueFalse">Boolean</ValueType>
+				<TriggerLabel>Login Details Saved</TriggerLabel>
+				<ControlPageLabel>Login Details Saved</ControlPageLabel>
+			</State>
+			<State id="sessionAgeMinutes">
+				<ValueType>Integer</ValueType>
+				<TriggerLabel>Session Age (minutes)</TriggerLabel>
+				<ControlPageLabel>Session Age (minutes)</ControlPageLabel>
+			</State>
+			<State id="sessionLifetimeMinutes">
+				<ValueType>Integer</ValueType>
+				<TriggerLabel>Last Session Lifetime (minutes)</TriggerLabel>
+				<ControlPageLabel>Last Session Lifetime (minutes)</ControlPageLabel>
+			</State>
+			<State id="sessionExpiredAt">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Session Expired At</TriggerLabel>
+				<ControlPageLabel>Session Expired At</ControlPageLabel>
+			</State>
+			<State id="lastSuccess">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Last Successful Contact</TriggerLabel>
+				<ControlPageLabel>Last Successful Contact</ControlPageLabel>
+			</State>
+			<State id="lastError">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Last Error</TriggerLabel>
+				<ControlPageLabel>Last Error</ControlPageLabel>
+			</State>
+			<State id="lastCheck">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Last Check</TriggerLabel>
+				<ControlPageLabel>Last Check</ControlPageLabel>
+			</State>
+			<State id="nextScheduledCheck">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Next Scheduled Check</TriggerLabel>
+				<ControlPageLabel>Next Scheduled Check</ControlPageLabel>
+			</State>
+			<State id="nextCheckReason">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Next Check Reason</TriggerLabel>
+				<ControlPageLabel>Next Check Reason</ControlPageLabel>
+			</State>
+			<State id="nextAction">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Next Action</TriggerLabel>
+				<ControlPageLabel>Next Action</ControlPageLabel>
+			</State>
+			<State id="needsAttention">
+				<ValueType boolType="TrueFalse">Boolean</ValueType>
+				<TriggerLabel>Needs Attention</TriggerLabel>
+				<ControlPageLabel>Needs Attention</ControlPageLabel>
+			</State>
+			<State id="unreadMessages">
+				<ValueType>Integer</ValueType>
+				<TriggerLabel>Unread Messages</TriggerLabel>
+				<ControlPageLabel>Unread Messages</ControlPageLabel>
+			</State>
+			<State id="unreadBySender">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Unread by Sender</TriggerLabel>
+				<ControlPageLabel>Unread by Sender</ControlPageLabel>
+			</State>
+			<State id="latestMessageId">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Latest Message ID</TriggerLabel>
+				<ControlPageLabel>Latest Message ID</ControlPageLabel>
+			</State>
+			<State id="latestMessageSender">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Latest Message Sender</TriggerLabel>
+				<ControlPageLabel>Latest Message Sender</ControlPageLabel>
+			</State>
+			<State id="latestMessageTime">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Latest Message Time</TriggerLabel>
+				<ControlPageLabel>Latest Message Time</ControlPageLabel>
+			</State>
+			<State id="latestMessageRead">
+				<ValueType boolType="TrueFalse">Boolean</ValueType>
+				<TriggerLabel>Latest Message Read</TriggerLabel>
+				<ControlPageLabel>Latest Message Read</ControlPageLabel>
+			</State>
+			<State id="messagesUpdated">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Messages Last Checked</TriggerLabel>
+				<ControlPageLabel>Messages Last Checked</ControlPageLabel>
+			</State>
+			<State id="repeatCount">
+				<ValueType>Integer</ValueType>
+				<TriggerLabel>Repeat Medicines</TriggerLabel>
+				<ControlPageLabel>Repeat Medicines</ControlPageLabel>
+			</State>
+			<State id="requestableCount">
+				<ValueType>Integer</ValueType>
+				<TriggerLabel>Medicines Requestable Now</TriggerLabel>
+				<ControlPageLabel>Medicines Requestable Now</ControlPageLabel>
+			</State>
+			<State id="nextIssueName">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Next Medicine Due</TriggerLabel>
+				<ControlPageLabel>Next Medicine Due</ControlPageLabel>
+			</State>
+			<State id="nextIssueDate">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Next Medicine Due Date</TriggerLabel>
+				<ControlPageLabel>Next Medicine Due Date</ControlPageLabel>
+			</State>
+			<State id="coursesUpdated">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Medicines Last Checked</TriggerLabel>
+				<ControlPageLabel>Medicines Last Checked</ControlPageLabel>
+			</State>
+			<State id="prescriptionTracking">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Pharmacy Tracking</TriggerLabel>
+				<ControlPageLabel>Pharmacy Tracking</ControlPageLabel>
+			</State>
+			<State id="latestPrescriptionStatus">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Latest Prescription Status</TriggerLabel>
+				<ControlPageLabel>Latest Prescription Status</ControlPageLabel>
+			</State>
+			<State id="latestPrescriptionDate">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Latest Prescription Date</TriggerLabel>
+				<ControlPageLabel>Latest Prescription Date</ControlPageLabel>
+			</State>
+			<State id="upcomingAppointments">
+				<ValueType>Integer</ValueType>
+				<TriggerLabel>Upcoming Appointments</TriggerLabel>
+				<ControlPageLabel>Upcoming Appointments</ControlPageLabel>
+			</State>
+			<State id="nextAppointment">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Next Appointment</TriggerLabel>
+				<ControlPageLabel>Next Appointment</ControlPageLabel>
+			</State>
+			<State id="nextAppointmentDate">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Next Appointment Date</TriggerLabel>
+				<ControlPageLabel>Next Appointment Date</ControlPageLabel>
+			</State>
+			<State id="nextAppointmentKind">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Next Appointment Type</TriggerLabel>
+				<ControlPageLabel>Next Appointment Type</ControlPageLabel>
+			</State>
+			<State id="nextAppointmentLocation">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Next Appointment Location</TriggerLabel>
+				<ControlPageLabel>Next Appointment Location</ControlPageLabel>
+			</State>
+			<State id="appointmentsUpdated">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Appointments Last Checked</TriggerLabel>
+				<ControlPageLabel>Appointments Last Checked</ControlPageLabel>
+			</State>
+			<State id="testResultCount">
+				<ValueType>Integer</ValueType>
+				<TriggerLabel>Test Results</TriggerLabel>
+				<ControlPageLabel>Test Results</ControlPageLabel>
+			</State>
+			<State id="latestTestResultDate">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Latest Test Result Date</TriggerLabel>
+				<ControlPageLabel>Latest Test Result Date</ControlPageLabel>
+			</State>
+			<State id="documentCount">
+				<ValueType>Integer</ValueType>
+				<TriggerLabel>Documents</TriggerLabel>
+				<ControlPageLabel>Documents</ControlPageLabel>
+			</State>
+			<State id="latestDocumentDate">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Latest Document Date</TriggerLabel>
+				<ControlPageLabel>Latest Document Date</ControlPageLabel>
+			</State>
+			<State id="latestDocumentType">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Latest Document Type</TriggerLabel>
+				<ControlPageLabel>Latest Document Type</ControlPageLabel>
+			</State>
+			<State id="recordsUpdated">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Record Last Checked</TriggerLabel>
+				<ControlPageLabel>Record Last Checked</ControlPageLabel>
+			</State>
+			<State id="pharmacyName">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Pharmacy</TriggerLabel>
+				<ControlPageLabel>Pharmacy</ControlPageLabel>
+			</State>
+			<State id="pharmacyPhone">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Pharmacy Phone</TriggerLabel>
+				<ControlPageLabel>Pharmacy Phone</ControlPageLabel>
+			</State>
+			<State id="pharmacyHoursToday">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Pharmacy Hours Today</TriggerLabel>
+				<ControlPageLabel>Pharmacy Hours Today</ControlPageLabel>
+			</State>
+			<State id="pharmacyOpenNow">
+				<ValueType boolType="TrueFalse">Boolean</ValueType>
+				<TriggerLabel>Pharmacy Open Now</TriggerLabel>
+				<ControlPageLabel>Pharmacy Open Now</ControlPageLabel>
+			</State>
+		</States>
+		<UiDisplayStateId>sessionStatus</UiDisplayStateId>
+	</Device>
+
+	<Device type="sensor" id="nhsMedicine">
+		<Name>NHS Repeat Medicine</Name>
+		<ConfigUI>
+			<Field id="SupportsOnState" type="checkbox" defaultValue="true" hidden="true"/>
+			<Field id="SupportsSensorValue" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="SupportsStatusRequest" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="courseName" type="textfield" hidden="true"/>
+			<Field id="accountId" type="menu">
+				<Label>NHS account:</Label>
+				<List class="indigo.devices" filter="self.nhsAccount"/>
+				<CallbackMethod>menuChanged</CallbackMethod>
+			</Field>
+			<Field id="courseId" type="menu">
+				<Label>Medicine:</Label>
+				<List class="self" method="courseList" dynamicReload="true"/>
+			</Field>
+			<Field id="medNote" type="label" fontSize="small" fontColor="darkgray">
+				<Label>The list fills in once the account device has checked medicines at least once. The device turns on when the medicine can be requested.</Label>
+			</Field>
+			<Field id="sep1" type="separator"/>
+			<Field id="supplyDays" type="textfield" defaultValue="28">
+				<Label>Each prescription lasts (days):</Label>
+			</Field>
+			<Field id="lowSupplyDays" type="textfield" defaultValue="7">
+				<Label>Warn when this many days are left:</Label>
+			</Field>
+			<Field id="supplyNote" type="label" fontSize="small" fontColor="darkgray">
+				<Label>Used to work out when you'll run out, counted from the date the GP last issued it.</Label>
+			</Field>
+		</ConfigUI>
+		<States>
+			<State id="medicineName">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Medicine Name</TriggerLabel>
+				<ControlPageLabel>Medicine Name</ControlPageLabel>
+			</State>
+			<State id="medicineDetails">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Medicine Details</TriggerLabel>
+				<ControlPageLabel>Medicine Details</ControlPageLabel>
+			</State>
+			<State id="status">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Status</TriggerLabel>
+				<ControlPageLabel>Status</ControlPageLabel>
+			</State>
+			<State id="requestable">
+				<ValueType boolType="TrueFalse">Boolean</ValueType>
+				<TriggerLabel>Can Be Requested</TriggerLabel>
+				<ControlPageLabel>Can Be Requested</ControlPageLabel>
+			</State>
+			<State id="progress">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Prescription Progress</TriggerLabel>
+				<ControlPageLabel>Prescription Progress</ControlPageLabel>
+			</State>
+			<State id="progressDate">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Progress Date</TriggerLabel>
+				<ControlPageLabel>Progress Date</ControlPageLabel>
+			</State>
+			<State id="lastIssueDate">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Last Issued</TriggerLabel>
+				<ControlPageLabel>Last Issued</ControlPageLabel>
+			</State>
+			<State id="nextIssueDate">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Next Issue Date</TriggerLabel>
+				<ControlPageLabel>Next Issue Date</ControlPageLabel>
+			</State>
+			<State id="daysUntilNextIssue">
+				<ValueType>Integer</ValueType>
+				<TriggerLabel>Days Until Next Issue (-1 = unknown)</TriggerLabel>
+				<ControlPageLabel>Days Until Next Issue (-1 = unknown)</ControlPageLabel>
+			</State>
+			<State id="lastRequested">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Last Requested</TriggerLabel>
+				<ControlPageLabel>Last Requested</ControlPageLabel>
+			</State>
+			<State id="runOutDate">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Runs Out On</TriggerLabel>
+				<ControlPageLabel>Runs Out On</ControlPageLabel>
+			</State>
+			<State id="daysUntilRunOut">
+				<ValueType>Integer</ValueType>
+				<TriggerLabel>Days Until Run Out (-1 = unknown)</TriggerLabel>
+				<ControlPageLabel>Days Until Run Out (-1 = unknown)</ControlPageLabel>
+			</State>
+			<State id="lowSupply">
+				<ValueType boolType="TrueFalse">Boolean</ValueType>
+				<TriggerLabel>Running Low</TriggerLabel>
+				<ControlPageLabel>Running Low</ControlPageLabel>
+			</State>
+			<State id="lastUpdated">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Last Updated</TriggerLabel>
+				<ControlPageLabel>Last Updated</ControlPageLabel>
+			</State>
+		</States>
+		<UiDisplayStateId>status</UiDisplayStateId>
+	</Device>
+</Devices>

@@ -1,0 +1,93 @@
+<?xml version="1.0"?>
+<Events>
+	<Event id="sessionExpired">
+		<Name>Session Expired (needs you to log in)</Name>
+		<ConfigUI>
+			<Field id="deviceId" type="menu" defaultValue="any">
+				<Label>Account:</Label>
+				<List class="self" method="eventDeviceList" filter="nhsAccount"/>
+			</Field>
+		</ConfigUI>
+	</Event>
+	<Event id="securityCodeNeeded">
+		<Name>Security Code Needed</Name>
+		<ConfigUI>
+			<Field id="deviceId" type="menu" defaultValue="any">
+				<Label>Account:</Label>
+				<List class="self" method="eventDeviceList" filter="nhsAccount"/>
+			</Field>
+		</ConfigUI>
+	</Event>
+	<Event id="newMessage">
+		<Name>New Message Received</Name>
+		<ConfigUI>
+			<Field id="deviceId" type="menu" defaultValue="any">
+				<Label>Account:</Label>
+				<List class="self" method="eventDeviceList" filter="nhsAccount"/>
+			</Field>
+		</ConfigUI>
+	</Event>
+	<Event id="newAppointment">
+		<Name>New Appointment</Name>
+		<ConfigUI>
+			<Field id="deviceId" type="menu" defaultValue="any">
+				<Label>Account:</Label>
+				<List class="self" method="eventDeviceList" filter="nhsAccount"/>
+			</Field>
+		</ConfigUI>
+	</Event>
+	<Event id="newTestResult">
+		<Name>New Test Result</Name>
+		<ConfigUI>
+			<Field id="deviceId" type="menu" defaultValue="any">
+				<Label>Account:</Label>
+				<List class="self" method="eventDeviceList" filter="nhsAccount"/>
+			</Field>
+		</ConfigUI>
+	</Event>
+	<Event id="newDocument">
+		<Name>New Document or Letter</Name>
+		<ConfigUI>
+			<Field id="deviceId" type="menu" defaultValue="any">
+				<Label>Account:</Label>
+				<List class="self" method="eventDeviceList" filter="nhsAccount"/>
+			</Field>
+		</ConfigUI>
+	</Event>
+	<Event id="medicineRequestable">
+		<Name>Medicine Became Requestable</Name>
+		<ConfigUI>
+			<Field id="deviceId" type="menu" defaultValue="any">
+				<Label>Medicine:</Label>
+				<List class="self" method="eventDeviceList" filter="nhsMedicine"/>
+			</Field>
+		</ConfigUI>
+	</Event>
+	<Event id="lowSupply">
+		<Name>Medicine Running Low</Name>
+		<ConfigUI>
+			<Field id="deviceId" type="menu" defaultValue="any">
+				<Label>Medicine:</Label>
+				<List class="self" method="eventDeviceList" filter="nhsMedicine"/>
+			</Field>
+		</ConfigUI>
+	</Event>
+	<Event id="progressChanged">
+		<Name>Prescription Progress Changed</Name>
+		<ConfigUI>
+			<Field id="deviceId" type="menu" defaultValue="any">
+				<Label>Medicine:</Label>
+				<List class="self" method="eventDeviceList" filter="nhsMedicine"/>
+			</Field>
+		</ConfigUI>
+	</Event>
+	<Event id="readyToCollect">
+		<Name>Prescription Ready to Collect</Name>
+		<ConfigUI>
+			<Field id="deviceId" type="menu" defaultValue="any">
+				<Label>Medicine:</Label>
+				<List class="self" method="eventDeviceList" filter="nhsMedicine"/>
+			</Field>
+		</ConfigUI>
+	</Event>
+</Events>

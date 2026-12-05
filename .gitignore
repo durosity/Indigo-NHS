@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+*.pyc
+*.zip
+NHSApp.indigoPlugin/Contents/Packages/
+NHSApp.indigoPlugin/Contents/Resources/

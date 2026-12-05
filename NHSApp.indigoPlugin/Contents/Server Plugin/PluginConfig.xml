@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<PluginConfig>
+	<Field id="disclaimer" type="label" fontSize="small" fontColor="darkgray">
+		<Label>Unofficial plugin. It uses the private APIs behind the NHS App website and isn't affiliated with or supported by the NHS. It can stop working whenever the NHS App changes.</Label>
+	</Field>
+	<Field id="showDebugInfo" type="checkbox" defaultValue="false">
+		<Label>Enable debug logging:</Label>
+	</Field>
+</PluginConfig>

@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<MenuItems>
+	<MenuItem id="showStatus">
+		<Name>Show Status</Name>
+		<CallbackMethod>menuShowStatus</CallbackMethod>
+	</MenuItem>
+	<MenuItem id="refreshAll">
+		<Name>Check All Accounts Now</Name>
+		<CallbackMethod>menuRefreshAll</CallbackMethod>
+	</MenuItem>
+	<MenuItem id="toggleDebug">
+		<Name>Toggle Debugging</Name>
+		<CallbackMethod>menuToggleDebug</CallbackMethod>
+	</MenuItem>
+</MenuItems>

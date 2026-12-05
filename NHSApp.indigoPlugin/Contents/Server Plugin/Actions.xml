@@ -1,0 +1,69 @@
+<?xml version="1.0"?>
+<Actions>
+	<Action id="login" deviceFilter="self.nhsAccount">
+		<Name>Log In (opens Chromium)</Name>
+		<CallbackMethod>actionLogin</CallbackMethod>
+	</Action>
+	<Action id="enterSecurityCode" deviceFilter="self.nhsAccount">
+		<Name>Enter Security Code</Name>
+		<CallbackMethod>actionEnterCode</CallbackMethod>
+		<ConfigUI>
+			<Field id="code" type="textfield">
+				<Label>Security code:</Label>
+			</Field>
+			<Field id="note" type="label" fontSize="small" fontColor="darkgray">
+				<Label>Supports %%v:VARIABLEID%% so a control page or Indigo Touch can pass the code from a variable. Same as the Send Code button on the device.</Label>
+			</Field>
+		</ConfigUI>
+	</Action>
+	<Action id="setCheckFrequency" deviceFilter="self.nhsAccount">
+		<Name>Set Check Frequency</Name>
+		<CallbackMethod>actionSetFrequency</CallbackMethod>
+		<ConfigUI>
+			<Field id="area" type="menu" defaultValue="pollCoursesMinutes">
+				<Label>Area:</Label>
+				<List>
+					<Option value="pollMessagesMinutes">Messages</Option>
+					<Option value="pollCoursesMinutes">Medicines and prescription tracking</Option>
+					<Option value="pollAppointmentsMinutes">GP and hospital appointments</Option>
+					<Option value="pollRecordsMinutes">Test results and documents</Option>
+					<Option value="pollPharmacyMinutes">Pharmacy details</Option>
+				</List>
+			</Field>
+			<Field id="minutes" type="menu" defaultValue="60">
+				<Label>Check:</Label>
+				<List>
+					<Option value="0">Off</Option>
+					<Option value="5">5 minutes</Option>
+					<Option value="15">15 minutes</Option>
+					<Option value="30">30 minutes</Option>
+					<Option value="60">1 hour</Option>
+					<Option value="180">3 hours</Option>
+					<Option value="360">6 hours</Option>
+					<Option value="720">12 hours</Option>
+					<Option value="1440">Once a day</Option>
+					<Option value="10080">Once a week</Option>
+				</List>
+			</Field>
+			<Field id="note" type="label" fontSize="small" fontColor="darkgray">
+				<Label>Changes the account device's setting, so it sticks until changed again.</Label>
+			</Field>
+		</ConfigUI>
+	</Action>
+	<Action id="refreshNow" deviceFilter="self.nhsAccount">
+		<Name>Check Now</Name>
+		<CallbackMethod>actionRefreshNow</CallbackMethod>
+	</Action>
+	<Action id="updateSession" deviceFilter="self.nhsAccount">
+		<Name>Update Session from cURL (fallback)</Name>
+		<CallbackMethod>actionUpdateSession</CallbackMethod>
+		<ConfigUI>
+			<Field id="curlText" type="textfield">
+				<Label>cURL command:</Label>
+			</Field>
+			<Field id="note" type="label" fontSize="small" fontColor="darkgray">
+				<Label>Fallback if the Chromium login won't work: in Chrome DevTools → Network, right-click a request to api.nhsapp.service.nhs.uk → Copy → Copy as cURL (bash), paste here and use Execute Action Now.</Label>
+			</Field>
+		</ConfigUI>
+	</Action>
+</Actions>
