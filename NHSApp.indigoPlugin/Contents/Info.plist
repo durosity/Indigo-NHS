@@ -2,16 +2,10 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>PluginVersion</key>
-	<string>1.00.0</string>
-	<key>ServerApiVersion</key>
-	<string>3.4</string>
 	<key>CFBundleDisplayName</key>
 	<string>NHS</string>
 	<key>CFBundleIdentifier</key>
 	<string>com.durosity.indigoplugin.nhsapp</string>
-	<key>CFBundleVersion</key>
-	<string>1.0.0</string>
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>
@@ -19,5 +13,11 @@
 			<string>https://github.com/durosity/Indigo-NHS</string>
 		</dict>
 	</array>
+	<key>CFBundleVersion</key>
+	<string>1.0.0</string>
+	<key>PluginVersion</key>
+	<string>1.00.1</string>
+	<key>ServerApiVersion</key>
+	<string>3.4</string>
 </dict>
 </plist>

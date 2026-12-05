@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.00.1
+
+- Info.plist: CFBundleVersion is now 1.0.0 – the Indigo Plugin Store requires the X.Y.Z form. No functional changes.
+
 ## 1.00.0
 
 First public release. Unofficial and read-only: it never orders, books or cancels anything.
